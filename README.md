@@ -50,8 +50,14 @@ Community & updates: [Join Channel on Telegram](https://t.me/ZetianMethods)
    - Output area with one record per line: Copy All, Download TXT, Select All and Clear, with toasts, empty/loading/error states and keyboard shortcuts.
    - Visible note: `Local text processing — data is not uploaded.`
 
-4. **Settings**:
-   - Dark/light theme switcher (the only setting persisted to `localStorage`).
+4. **Dev Utils**: nine local helpers, all computed in the page with no network request.
+   - UUID v4 and API keys (unbiased base62, 16–64 characters, 1–100 at a time).
+   - JSON validate + format/minify, JWT decode (Bearer prefix accepted, `iat`/`nbf`/`exp` shown as dates, signature never verified), Unicode-safe Base64/Base64url, URL percent-encoding, SHA-1/256/384/512, Unix timestamp ⇄ ISO date, and naming-case conversion.
+   - Pasted text is recognised (JWT, JSON, timestamp, URL-encoded, Base64) with a one-tap switch to the right tool; each tool keeps its own draft.
+   - Per-line copy, Copy result, Use as input for chaining, and `Ctrl`/`⌘` + `Enter` to run.
+
+5. **Settings**:
+   - Dark/light theme switcher and tap sounds toggle (persisted to `localStorage`).
    - Manual Guison API readiness check (`/readyz`).
    - Clear session lookup history button.
    - Clear safety guidelines and development boundaries.

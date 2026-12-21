@@ -42,6 +42,15 @@ import {
   Trash2,
   X,
   Zap,
+  Wrench,
+  Hash,
+  KeyRound,
+  Binary,
+  Link2,
+  Clock3,
+  CaseSensitive,
+  Play,
+  CornerUpLeft,
 } from "lucide";
 import "./style.css";
 import { playClick } from "./sound";
@@ -90,6 +99,15 @@ const icons = {
   Trash2,
   X,
   Zap,
+  Wrench,
+  Hash,
+  KeyRound,
+  Binary,
+  Link2,
+  Clock3,
+  CaseSensitive,
+  Play,
+  CornerUpLeft,
 };
 const icon = (name: string, cls = "") =>
   `<i data-lucide="${name}" class="${cls}" aria-hidden="true"></i>`;
