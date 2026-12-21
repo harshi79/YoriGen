@@ -2895,11 +2895,198 @@ dialog .generate-button svg {
   }
 }
 
+/* ============================================================
+   Motion layer — iOS-feel springy interactions.
+   Only transform and opacity are animated, so everything stays
+   on the GPU compositor; no layout or paint work per frame.
+   ============================================================ */
+:root {
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out-ios: cubic-bezier(0.25, 1, 0.35, 1);
+}
+
+/* Springy press: buttons, tabs, history rows compress like iOS controls. */
+button:not(:disabled):active {
+  transform: scale(0.96);
+  transition-duration: 0.08s;
+}
+.workspace-tabs > button:not(:disabled):active,
+.secondary-button:not(:disabled):active,
+.subtle-button:not(:disabled):active,
+.icon-button:not(:disabled):active,
+.history-item:not(:disabled):active {
+  transform: scale(0.94);
+  transition-duration: 0.08s;
+}
+.generate-button:not(:disabled):active,
+.telegram-button:not(:disabled):active {
+  transform: scale(0.97);
+  transition-duration: 0.08s;
+}
+button,
+.history-item {
+  will-change: transform;
+}
+
+/* Subtle 3D tilt on the brand mark and panel headings' icons. */
+.brand-icon {
+  transition: transform 0.4s var(--spring);
+}
+.brand:hover .brand-icon {
+  transform: rotate(-6deg) scale(1.08);
+}
+
+/* Panels lift gently toward the cursor. */
+.panel {
+  transition:
+    transform 0.35s var(--ease-out-ios),
+    box-shadow 0.35s var(--ease-out-ios),
+    border-color 0.35s var(--ease-out-ios);
+}
+.panel:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px #0000001f;
+  border-color: #3a4038;
+}
+[data-theme="light"] .panel:hover {
+  box-shadow: 0 12px 32px #00000012;
+  border-color: #c6cdbd;
+}
+
+/* Tab switch: the incoming page rises in with a soft iOS-style ease. */
+[role="tabpanel"] {
+  animation: panel-in 0.42s var(--ease-out-ios) both;
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Stagger the panels inside a freshly shown tab. */
+[role="tabpanel"] > * {
+  animation: panel-in 0.5s var(--ease-out-ios) both;
+}
+[role="tabpanel"] > *:nth-child(1) { animation-delay: 0.03s; }
+[role="tabpanel"] > *:nth-child(2) { animation-delay: 0.07s; }
+[role="tabpanel"] > *:nth-child(3) { animation-delay: 0.11s; }
+[role="tabpanel"] > *:nth-child(4) { animation-delay: 0.15s; }
+
+/* Selected tab pops with a spring; the icon does a tiny settle. */
+.workspace-tabs > button {
+  transition:
+    background 0.16s,
+    border-color 0.16s,
+    color 0.16s,
+    transform 0.4s var(--spring);
+}
+.workspace-tabs > button[aria-selected="true"] {
+  animation: tab-pop 0.45s var(--spring);
+}
+@keyframes tab-pop {
+  0% { transform: scale(0.92); }
+  55% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+.workspace-tabs > button[aria-selected="true"] > svg {
+  animation: tab-icon-settle 0.5s var(--spring);
+}
+@keyframes tab-icon-settle {
+  0% { transform: scale(0.6) rotate(-12deg); }
+  60% { transform: scale(1.15) rotate(3deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+/* Intro heading crossfades up when the tab changes (class set from JS). */
+.intro-heading-swap {
+  animation: heading-in 0.4s var(--ease-out-ios) both;
+}
+@keyframes heading-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Toast slides up like an iOS banner instead of just appearing. */
+.toast {
+  opacity: 0;
+  transform: translateX(-50%) translate3d(0, 16px, 0) scale(0.96);
+  transition:
+    opacity 0.35s var(--ease-out-ios),
+    transform 0.45s var(--spring);
+  pointer-events: none;
+}
+.toast.toast-visible {
+  opacity: 1;
+  transform: translateX(-50%) translate3d(0, 0, 0) scale(1);
+  pointer-events: auto;
+}
+
+/* Guide dialog: sheet-style entrance with a spring. */
+dialog[open] {
+  animation: sheet-in 0.45s var(--spring) both;
+}
+dialog[open]::backdrop {
+  animation: backdrop-in 0.3s ease-out both;
+}
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+@keyframes backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Result rows and history entries cascade in when rendered. */
+.metadata-grid > div,
+.history-item {
+  animation: row-in 0.35s var(--ease-out-ios) both;
+}
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+.metadata-grid > div:nth-child(-n + 12):nth-child(odd) { animation-delay: 0.02s; }
+.metadata-grid > div:nth-child(-n + 12):nth-child(even) { animation-delay: 0.05s; }
+
+/* Focus rings glow in softly rather than snapping. */
+button:focus-visible,
+a:focus-visible {
+  transition: outline-offset 0.2s var(--ease-out-ios);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     transition: none !important;
+  }
+  .toast {
+    opacity: 1;
+    transform: translateX(-50%);
   }
 }

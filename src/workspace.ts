@@ -8,6 +8,7 @@ interface WorkspaceServices {
   toast: (message: string, kind?: 'ok' | 'error') => void;
   copy: (text: string, message: string) => Promise<void>;
   setTheme: (theme: 'light' | 'dark') => void;
+  onTabChange?: () => void;
 }
 export const tabsMarkup = `<div class="workspace-tabs" role="tablist" aria-label="Developer tools">
   <button type="button" id="tab-generator" role="tab" aria-controls="panel-generator" aria-selected="true" tabindex="0"><i data-lucide="zap" aria-hidden="true"></i>Generator<span class="tab-key">01</span></button>
@@ -58,7 +59,7 @@ ${sorterMarkup}
 </section>`;
 
 export function mountWorkspace(services: WorkspaceServices): { activeTab: () => Tab; focusSorter: () => void } {
-  const { icon, refreshIcons, toast, copy, setTheme } = services;
+  const { icon, refreshIcons, toast, copy, setTheme, onTabChange } = services;
   const $ = <T extends HTMLElement>(id: string) => document.querySelector<T>(id)!;
   let active: Tab = 'generator';
   const tabs: Tab[] = ['generator', 'lookup', 'sorter', 'settings'];
@@ -78,6 +79,7 @@ export function mountWorkspace(services: WorkspaceServices): { activeTab: () => 
     $('h1').textContent = headings[tab][0];
     const dot = document.createElement('span'); dot.textContent = '.'; $('h1').append(dot);
     $('.intro p').textContent = headings[tab][1];
+    onTabChange?.();
   }
   for (const tab of tabs) {
     $(`#tab-${tab}`).addEventListener('click', () => selectTab(tab));

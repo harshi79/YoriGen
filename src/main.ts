@@ -131,9 +131,13 @@ function toast(message: string, kind: "ok" | "error" = "ok") {
   $("#toast span").textContent = message;
   $("#toast").classList.toggle("toast-error", kind === "error");
   $("#toast").hidden = false;
+  requestAnimationFrame(() => $("#toast").classList.add("toast-visible"));
   refreshIcons();
   timer = setTimeout(() => {
-    $("#toast").hidden = true;
+    $("#toast").classList.remove("toast-visible");
+    timer = setTimeout(() => {
+      $("#toast").hidden = true;
+    }, 400);
   }, 3200);
 }
 async function copy(text: string, message: string) {
@@ -170,6 +174,12 @@ function syncTheme() {
   $<HTMLSelectElement>("#settings-theme").value = light ? "light" : "dark";
   refreshIcons();
 }
+function replayIntroHeading() {
+  const heading = $(".intro > div");
+  heading.classList.remove("intro-heading-swap");
+  void heading.offsetWidth;
+  heading.classList.add("intro-heading-swap");
+}
 function setTheme(theme: "light" | "dark") {
   document.documentElement.dataset.theme = theme;
   try {
@@ -200,7 +210,14 @@ dialog.addEventListener("click", (event) => {
       dialog.close();
   }
 });
-const workspace = mountWorkspace({ icon, refreshIcons, toast, copy, setTheme });
+const workspace = mountWorkspace({
+  icon,
+  refreshIcons,
+  toast,
+  copy,
+  setTheme,
+  onTabChange: replayIntroHeading,
+});
 mountGeneratorPanel({
   icon,
   refreshIcons,
