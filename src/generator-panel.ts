@@ -20,6 +20,7 @@ import {
   type GeneratorOptions,
   type OutputFormat,
 } from "./generator";
+import { playPop } from "./sound";
 import {
   effectivePrefix,
   hasFieldErrors,
@@ -375,6 +376,7 @@ export function mountGeneratorPanel(services: GeneratorPanelServices): void {
       const start = performance.now();
       records = generateCards(settings);
       generationMs = performance.now() - start;
+      playPop();
       toast(`${records.length} synthetic test fixtures generated`);
     } catch (error) {
       $("#error").textContent = (error as Error).message;

@@ -44,6 +44,7 @@ import {
   Zap,
 } from "lucide";
 import "./style.css";
+import { playClick } from "./sound";
 import { generatorMarkup, mountGeneratorPanel } from "./generator-panel";
 import { tabsMarkup, extraPanelsMarkup, mountWorkspace } from "./workspace";
 const icons = {
@@ -218,6 +219,10 @@ const workspace = mountWorkspace({
   setTheme,
   onTabChange: replayIntroHeading,
 });
+// Subtle tap sound on every button press, honoring the Settings toggle.
+document.addEventListener("pointerdown", (event) => {
+  if ((event.target as Element | null)?.closest("button")) playClick();
+}, { passive: true });
 mountGeneratorPanel({
   icon,
   refreshIcons,

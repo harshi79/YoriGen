@@ -1,4 +1,5 @@
 import { validateBin } from './bin';
+import { setSoundEnabled, soundEnabled } from './sound';
 import { mountSorterPanel, sorterMarkup } from './sorter-panel';
 import { checkApiStatus, formatMetadata, lookupBin, LookupError, LookupHistory, metadataEntries, type BinMetadata } from './guison';
 type Tab = 'generator' | 'lookup' | 'sorter' | 'settings';
@@ -48,6 +49,7 @@ ${sorterMarkup}
   <div class="settings-grid">
     <section class="panel settings-panel"><div class="panel-heading"><div><i data-lucide="sliders-horizontal" aria-hidden="true"></i><h2>Workspace preferences</h2></div><span class="step-tag">LOCAL</span></div>
       <div class="setting-row"><div><h3>Appearance</h3><p>A quieter workspace, day or night. Only your theme preference is saved.</p></div><div class="select-wrap no-icon"><label class="sr-only" for="settings-theme">Theme</label><select id="settings-theme"><option value="dark">Dark</option><option value="light">Light</option></select><i data-lucide="chevron-down" aria-hidden="true"></i></div></div>
+      <div class="setting-row sound-setting"><div><h3>Sound effects</h3><p>Subtle clicks and confirmation pops for taps and generations. Generated locally by your browser — no audio files, nothing recorded.</p></div><div class="select-wrap no-icon"><label class="sr-only" for="settings-sound">Sound effects</label><select id="settings-sound"><option value="on">On</option><option value="off">Off</option></select><i data-lucide="chevron-down" aria-hidden="true"></i></div></div>
       <div class="setting-row history-setting"><div><h3>Session lookup history</h3><p><span id="settings-history-count">0</span> recent prefixes in page memory. Never saved to browser storage.</p></div><button type="button" class="secondary-button" id="clear-history" disabled><i data-lucide="trash-2" aria-hidden="true"></i>Clear history</button></div>
       <div class="settings-footnote"><i data-lucide="lock-keyhole" aria-hidden="true"></i>No sign-in. No tracking. No saved card data.</div>
     </section>
@@ -95,6 +97,9 @@ export function mountWorkspace(services: WorkspaceServices): { activeTab: () => 
   }
   $('#generator-link').addEventListener('click', event => { event.preventDefault(); selectTab('generator', true); });
   $('#settings-theme').addEventListener('change', () => setTheme($<HTMLSelectElement>('#settings-theme').value as 'light' | 'dark'));
+  const soundSelect = $<HTMLSelectElement>('#settings-sound');
+  soundSelect.value = soundEnabled() ? 'on' : 'off';
+  soundSelect.addEventListener('change', () => setSoundEnabled(soundSelect.value === 'on'));
   const history = new LookupHistory();
   let current: BinMetadata | null = null;
   let pending: AbortController | null = null;
