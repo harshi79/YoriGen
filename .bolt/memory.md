@@ -2,37 +2,39 @@
 
 ## Product intent & audience
 
-- "ORIGEN" — fully client-side developer toolkit for generating test card fixtures, looking up BIN prefix metadata, and cleaning up card-number text (Card Sorter). Intended for developers; test-data only, not for real payments.
-- Also ships an Android build via Capacitor.
-- Includes a small production static server (health checks, caching headers, path-traversal protection) and deploy configs for Docker, Railway, and Render; CI configured.
+- "ORIGEN" — fully client-side developer toolkit (test card fixtures, BIN prefix lookup, Card Sorter, plus a Dev Utils tab of misc developer tools). For developers; test-data only, not for real payments.
+- Dev Utils now has nine tools: encoder/decoder, hash, API-key generator, JWT inspector, plus JSON (validate/format/minify with error messages), Unix time converter, case converter, and two earlier tools.
+- Also ships an Android build via Capacitor (feature parity with web is incomplete).
+- Includes a production static server (health checks, caching, path-traversal protection) and deploy configs for Docker, Railway, Render; CI configured.
 
 ## Brand personality & voice
 
-- Developer-focused, casual and practical tone.
+- Developer-focused, casual and practical tone; plain-language explanations of what tools do and why.
 
 ## Visual design & UX direction
 
-- iOS-feel motion layer (v1.3+): springy press states, staggered panel cascade on tab switch, spring-bounce tabs with icon rotate-and-grow, hover lift on cards, iOS-banner-style toasts, bottom-sheet guide dialog with blurred backdrop, sequential fade-up result rows, 3D tilt on logo hover.
-- Sound layer (Web Audio API, no audio files): quiet "tick" on taps, gentle two-note pop on successful generation; sounds synthesized on the fly (<0.5 KB gzipped added). Sound settings toggle (On by default, persisted). Browser autoplay policy means sounds work naturally from first tap.
-- Sound effects exist only in the web app; Android app not covered yet.
-- Motion constraint the user values: lightweight, GPU-friendly — only transform/opacity animations, never layout.
-- Accessibility: animations disabled under the device "reduce motion" setting. (Audio-under-reduced-motion not yet addressed — assumption: unaffected.)
-- Header shows a version badge (currently "v1.3").
-- Generator: browser-only, inline validation errors, prominent "test data only" labeling.
-- Lookup: displays only redacted/sanitized responses.
-- Sorter: local-only processing, preserves unrecognized pasted lines.
+- iOS-feel motion layer (v1.3+): springy press states, staggered tab-switch panel cascade, spring-bounce tabs with icon rotate-and-grow, hover lift on cards, iOS-banner toasts, bottom-sheet guide with blurred backdrop, sequential fade-up result rows, 3D logo tilt.
+- Web Audio synthesized sounds (tick on tap, two-note success pop; no audio files, <0.5 KB gzipped); toggle in Settings, on by default, persisted. Web only, not Android.
+- Motion constraint user values: lightweight, GPU-friendly — transform/opacity only, never layout.
+- Accessibility: animations disabled under "reduce motion".
+- Dev Utils UI: tidy icon grid of tools, per-line results each with its own copy button, "use as input" chaining button, smart-detection chip when pasted content looks like a JWT/JSON, Ctrl/Cmd+Enter to run, per-tool input persistence, API-key length picker (16–64).
+- Learned: icons used in markup must be registered in the icon module or they silently don't render — audit was done and all are registered now.
+- Removed redundant blur effects that were hurting scroll performance.
 
 ## Decisions, constraints & rationale
 
-- No backend database — intentional; all tools run client-side.
-- Privacy-by-design: BIN lookup sends only 6–8 digit prefix, redacts card-like numbers in responses, strips sensitive fields before display; sorter never uploads pasted data.
-- Sound engine chosen as Web Audio synthesis over audio files to avoid downloads/tracking and keep bundle tiny — consistent with the lightweight-motion constraint.
-- Sounds wired via a sound module plus a global tap listener in main.ts; Settings toggle placed above the lookup-history setting.
-- Comprehensive docs and test suites maintained (724 unit tests, 10 server tests; lint + build clean) — re-verified after both the animation and sound layers.
-- Motion/audio features added as small CSS layers and JS hooks rather than a framework change.
+- No backend database — intentional; all tools client-side, local-only processing.
+- Privacy-by-design: BIN lookup sends only 6–8 digit prefix, redacts card-like numbers, strips sensitive fields; sorter never uploads pasted data.
+- Sound engine is Web Audio synthesis to avoid downloads/tracking and keep the bundle tiny.
+- Refusal rationale (established, keep): declined adding fake cardholder names to the card generator — combined with number lists in Card Sorter it would produce complete card records; user accepted this.
+- Unicode correctness: Base64 and JWT handling fixed for accented letters/emoji; watch for similar encoding issues in new tools.
+- Fixed earlier bug: API-key count vs length were wrongly coupled.
+- Comprehensive docs/tests maintained; suite now 756 checks (includes Dev Utils tests), lint + build clean, re-verified after each feature round.
+- New features added as small CSS layers / JS hooks, no framework change.
 
 ## Open questions & assumptions
 
-- Version mismatch: header badge "v1.3" vs package version 1.0.0 — unresolved; user may want them aligned.
-- Whether to bring sound effects to the Android app — user not yet asked/answered.
-- User is receptive to polish/refinement passes (requested richer animations, then sounds); expect more UX enhancement requests.
+- Version mismatch: header badge "v1.3" vs package version 1.0.0 — unresolved.
+- Whether to bring sounds (and new Dev Utils tools) to the Android app — not yet asked/answered.
+- User is receptive to polish/enhancement passes; expect more UX requests. Latest round not yet visually verified by user — awaiting click-through feedback.
+- Audio behavior under "reduce motion" assumed unaffected; not addressed.
