@@ -93,7 +93,7 @@ const icons = {
 };
 const icon = (name: string, cls = "") =>
   `<i data-lucide="${name}" class="${cls}" aria-hidden="true"></i>`;
-const TELEGRAM_CHANNEL = "https://t.me/+y8EekRvqpnQzNjZl";
+const TELEGRAM_CHANNEL = "https://t.me/ZetianMethods";
 /** Telegram paper-plane mark, drawn with currentColor so it adapts to the theme. */
 const telegramIcon = `<svg class="telegram-mark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24Zm5.566 8.166c.09-.002.29.02.418.126a.456.456 0 0 1 .154.292c.014.084.032.276.018.425-.163 1.71-.866 5.857-1.224 7.771-.151.81-.449 1.082-.738 1.108-.627.058-1.103-.414-1.71-.812-.951-.624-1.488-1.012-2.411-1.62-1.067-.703-.375-1.09.232-1.72.16-.166 2.923-2.68 2.977-2.909.006-.028.012-.135-.05-.19-.063-.056-.157-.037-.225-.022-.095.022-1.613 1.026-4.554 3.01-.432.297-.822.442-1.172.434-.385-.008-1.126-.218-1.677-.397-.677-.22-1.214-.337-1.167-.71.024-.195.292-.394.803-.597 3.148-1.372 5.247-2.276 6.298-2.712 2.998-1.248 3.621-1.465 4.028-1.472Z"/></svg>`;
 const refreshIcons = () => createIcons({ icons });
@@ -113,7 +113,7 @@ $("#app").innerHTML = `
   <a class="brand" href="./" aria-label="ORIGEN home"><span class="brand-icon">${icon("braces")}</span>ORIGEN<span class="brand-dot">.</span></a>
   <span class="header-divider"></span><span class="workspace-label">DEVELOPER TOOLS</span>
   <nav aria-label="Main navigation"><a class="nav-active" id="generator-link" href="#generator" aria-label="Generator" aria-current="page">${icon("credit-card")} <span class="nav-text">Generator</span></a><button type="button" class="nav-link" id="guide" aria-label="Quick guide">${icon("code-2")} <span class="nav-text">Quick guide</span> ${icon("arrow-up-right")}</button></nav>
-  <div class="header-right"><span class="version">v1.3</span><a class="telegram-button" href="${TELEGRAM_CHANNEL}" target="_blank" rel="noopener noreferrer" aria-label="Join Channel on Telegram (opens in a new tab)">${telegramIcon}<span class="telegram-label">Join Channel</span></a><button type="button" class="icon-button" id="theme" aria-label="Switch to light theme">${icon("sun")}</button></div>
+  <div class="header-right"><span class="version">v2.0</span><a class="telegram-button" href="${TELEGRAM_CHANNEL}" target="_blank" rel="noopener noreferrer" aria-label="Join Channel on Telegram (opens in a new tab)">${telegramIcon}<span class="telegram-label">Join Channel</span></a><button type="button" class="icon-button" id="theme" aria-label="Switch to light theme">${icon("sun")}</button></div>
 </div></header>
 <main>
   <section class="intro"><div><div class="eyebrow"><span></span> THE PAYMENT TESTING TOOLKIT</div><h1>Payment card generator<span>.</span></h1><p>Realistic fixtures. Zero real-world stakes. Build better payment experiences.</p></div><div class="local-badge">${icon("shield-check")}<div><strong>Generation stays local</strong><span>Optional BIN metadata. No card verification.</span></div></div></section>

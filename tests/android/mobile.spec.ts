@@ -569,7 +569,7 @@ test.describe("Settings layout", () => {
     const links = screen(page, "settings").locator("a.setting-row-link");
     await expect(links).toHaveCount(1);
     await expect(links.first()).toContainText("ORIGEN channel on Telegram");
-    await expect(links.first()).toHaveAttribute("href", "https://t.me/+y8EekRvqpnQzNjZl");
+    await expect(links.first()).toHaveAttribute("href", "https://t.me/ZetianMethods");
     await expect(links.first()).toHaveAttribute("target", "_blank");
     await expect(links.first()).toHaveAttribute("rel", "noopener noreferrer");
     await expect(screen(page, "settings")).not.toContainText(/source code|source on github/i);

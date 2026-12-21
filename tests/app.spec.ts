@@ -23,7 +23,7 @@ test("brands the workspace as ORIGEN and links the Telegram channel", async ({
   await expect(page.locator("body")).not.toContainText("AI-powered");
   const join = page.getByRole("link", { name: /Join Channel/i });
   await expect(join).toBeVisible();
-  await expect(join).toHaveAttribute("href", "https://t.me/+y8EekRvqpnQzNjZl");
+  await expect(join).toHaveAttribute("href", "https://t.me/ZetianMethods");
   await expect(join).toHaveAttribute("target", "_blank");
   await expect(join).toHaveAttribute("rel", "noopener noreferrer");
   await expect(join).toHaveAttribute("aria-label", /Telegram/i);
@@ -53,7 +53,7 @@ test("opening the Telegram channel targets a new tab without leaving the app", a
     page.getByRole("link", { name: /Join Channel/i }).click(),
   ]);
   await popup.waitForLoadState("domcontentloaded");
-  expect(requested).toEqual(["https://t.me/+y8EekRvqpnQzNjZl"]);
+  expect(requested).toEqual(["https://t.me/ZetianMethods"]);
   expect(page.url()).toBe("http://localhost:5173/");
   await popup.close();
 });

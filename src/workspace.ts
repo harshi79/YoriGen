@@ -1,8 +1,9 @@
 import { validateBin } from './bin';
+import { mountDevUtilsPanel, devUtilsMarkup } from './dev-utils-panel';
 import { setSoundEnabled, soundEnabled } from './sound';
 import { mountSorterPanel, sorterMarkup } from './sorter-panel';
 import { checkApiStatus, formatMetadata, lookupBin, LookupError, LookupHistory, metadataEntries, type BinMetadata } from './guison';
-type Tab = 'generator' | 'lookup' | 'sorter' | 'settings';
+type Tab = 'generator' | 'lookup' | 'sorter' | 'utils' | 'settings';
 interface WorkspaceServices {
   icon: (name: string, cls?: string) => string;
   refreshIcons: () => void;
@@ -15,7 +16,8 @@ export const tabsMarkup = `<div class="workspace-tabs" role="tablist" aria-label
   <button type="button" id="tab-generator" role="tab" aria-controls="panel-generator" aria-selected="true" tabindex="0"><i data-lucide="zap" aria-hidden="true"></i>Generator<span class="tab-key">01</span></button>
   <button type="button" id="tab-lookup" role="tab" aria-controls="panel-lookup" aria-selected="false" tabindex="-1"><i data-lucide="fingerprint" aria-hidden="true"></i>BIN Lookup<span class="tab-key">02</span></button>
   <button type="button" id="tab-sorter" role="tab" aria-controls="panel-sorter" aria-selected="false" tabindex="-1"><i data-lucide="list-filter" aria-hidden="true"></i>Card Sorter<span class="tab-key">03</span></button>
-  <button type="button" id="tab-settings" role="tab" aria-controls="panel-settings" aria-selected="false" tabindex="-1"><i data-lucide="sliders-horizontal" aria-hidden="true"></i>Settings<span class="tab-key">04</span></button>
+  <button type="button" id="tab-utils" role="tab" aria-controls="panel-utils" aria-selected="false" tabindex="-1"><i data-lucide="wrench" aria-hidden="true"></i>Dev Utils<span class="tab-key">04</span></button>
+  <button type="button" id="tab-settings" role="tab" aria-controls="panel-settings" aria-selected="false" tabindex="-1"><i data-lucide="sliders-horizontal" aria-hidden="true"></i>Settings<span class="tab-key">05</span></button>
   <span class="tabs-status"><span class="status-dot"></span> A WORKSPACE FOR TESTING, NOT TRANSACTING</span>
 </div>`;
 export const extraPanelsMarkup = `
@@ -45,6 +47,7 @@ export const extraPanelsMarkup = `
   <p class="attribution">Metadata source: Guison · <a href="https://github.com/venelinkochev/bin-list-data" target="_blank" rel="noopener noreferrer">venelinkochev/bin-list-data</a> · CC BY 4.0. Community data may be incomplete or outdated. Not authoritative payment information.</p>
 </section>
 ${sorterMarkup}
+${devUtilsMarkup}
 <section id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" tabindex="0" hidden>
   <div class="settings-grid">
     <section class="panel settings-panel"><div class="panel-heading"><div><i data-lucide="sliders-horizontal" aria-hidden="true"></i><h2>Workspace preferences</h2></div><span class="step-tag">LOCAL</span></div>
@@ -64,7 +67,7 @@ export function mountWorkspace(services: WorkspaceServices): { activeTab: () => 
   const { icon, refreshIcons, toast, copy, setTheme, onTabChange } = services;
   const $ = <T extends HTMLElement>(id: string) => document.querySelector<T>(id)!;
   let active: Tab = 'generator';
-  const tabs: Tab[] = ['generator', 'lookup', 'sorter', 'settings'];
+  const tabs: Tab[] = ['generator', 'lookup', 'sorter', 'utils', 'settings'];
   function selectTab(tab: Tab, focus = false) {
     active = tab;
     for (const id of tabs) {
@@ -77,7 +80,7 @@ export function mountWorkspace(services: WorkspaceServices): { activeTab: () => 
     if (tab === 'generator') genLink.setAttribute('aria-current', 'page');
     else genLink.removeAttribute('aria-current');
     if (focus) $(`#tab-${tab}`).focus();
-    const headings = { generator: ['Payment card generator', 'Realistic fixtures. Zero real-world stakes. Build better payment experiences.'], lookup: ['A little context for your BIN', 'Understand the prefix. Never verify the card. Metadata for your development workflow.'], sorter: ['Sort your test data', 'Clean, dedupe and order pasted test records locally. Nothing is uploaded, verified or looked up.'], settings: ['Make yourself at home', 'A few preferences. Transparent connections. Clear boundaries.'] };
+    const headings = { generator: ['Payment card generator', 'Realistic fixtures. Zero real-world stakes. Build better payment experiences.'], lookup: ['A little context for your BIN', 'Understand the prefix. Never verify the card. Metadata for your development workflow.'], sorter: ['Sort your test data', 'Clean, dedupe and order pasted test records locally. Nothing is uploaded, verified or looked up.'], utils: ['Everyday developer utilities', 'UUIDs, keys, encodings, hashes and JWT reading. All local, all instant.'], settings: ['Make yourself at home', 'A few preferences. Transparent connections. Clear boundaries.'] };
     $('h1').textContent = headings[tab][0];
     const dot = document.createElement('span'); dot.textContent = '.'; $('h1').append(dot);
     $('.intro p').textContent = headings[tab][1];
@@ -191,6 +194,7 @@ export function mountWorkspace(services: WorkspaceServices): { activeTab: () => 
     finally { statusCheck = null; $<HTMLButtonElement>('#check-api').disabled = false; }
   });
   const sorter = mountSorterPanel({ icon, refreshIcons, toast, copy, isActive: () => active === 'sorter' });
+  mountDevUtilsPanel({ icon, refreshIcons, toast, copy, isActive: () => active === 'utils' });
   renderEmpty(); renderHistory();
   return { activeTab: () => active, focusSorter: sorter.focusInput };
 }

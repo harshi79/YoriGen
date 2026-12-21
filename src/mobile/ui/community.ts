@@ -5,7 +5,7 @@ import { h, icon } from "./dom";
 import type { Sheets } from "./sheet";
 
 export const COMMUNITY_LINKS = {
-  methods: "https://t.me/+y8EekRvqpnQzNjZl",
+  methods: "https://t.me/ZetianMethods",
   chat: "https://t.me/+nzIAZDVK_61lZDQ9",
 } as const;
 

@@ -34,7 +34,7 @@ export function createConfig(env: { VITE_ORIGEN_BIN_API_ORIGIN?: string } = {}, 
     version,
     binApiOrigin: origin,
     binApiLabel: origin === GUISON_ORIGIN ? "Guison API" : new URL(origin).host,
-    communityUrl: "https://t.me/+y8EekRvqpnQzNjZl",
+    communityUrl: "https://t.me/ZetianMethods",
   };
 }
 

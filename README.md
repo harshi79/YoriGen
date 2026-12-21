@@ -2,7 +2,7 @@
 
 A developer-only payment test-data and BIN metadata utility. Built with TypeScript, Vite, native DOM components, and local Lucide icons.
 
-Community & updates: [Join Channel on Telegram](https://t.me/+y8EekRvqpnQzNjZl)
+Community & updates: [Join Channel on Telegram](https://t.me/ZetianMethods)
 
 ## Workspace Tabs
 

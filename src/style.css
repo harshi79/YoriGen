@@ -3090,3 +3090,190 @@ a:focus-visible {
     transform: translateX(-50%);
   }
 }
+
+/* ============================================================
+   Dev Utils
+   ============================================================ */
+.utils-layout {
+  display: grid;
+  grid-template-columns: clamp(300px, 26vw, 354px) minmax(0, 1fr);
+  gap: clamp(16px, 2vw, 26px);
+  align-items: start;
+}
+.utils-layout > section:first-child form,
+.utils-layout > section:first-child > .field,
+.utils-layout > section:first-child > .utils-grid,
+.utils-layout > section:first-child > .generate-button,
+.utils-layout > section:first-child > .lookup-service-note,
+.utils-layout > section:first-child > .error {
+  margin: 0 clamp(16px, 1.8vw, 22px);
+}
+.utils-layout > section:first-child > .field {
+  margin-top: 16px;
+}
+.utils-layout > section:first-child > .utils-grid {
+  margin-top: 18px;
+}
+.utils-layout > section:first-child > .generate-button {
+  margin: 20px 0 0;
+  width: calc(100% - clamp(32px, 3.6vw, 44px));
+}
+.utils-layout > section:first-child > .lookup-service-note {
+  margin: 12px 0 18px;
+}
+.utils-layout > section:first-child > .error {
+  margin-top: 12px;
+}
+.utils-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+.util-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--input);
+  text-align: left;
+}
+.util-card strong {
+  font-size: 12px;
+  font-weight: 600;
+}
+.util-card span {
+  font-size: 9.5px;
+  line-height: 1.45;
+  color: var(--faint);
+}
+.util-card:hover {
+  background: var(--hover);
+}
+.util-card.selected {
+  border-color: #a3cb60;
+  background: #c1e98512;
+}
+.util-card.selected strong {
+  color: #b8dc7c;
+}
+[data-theme="light"] .util-card.selected {
+  background: #7ca23a0d;
+}
+#utils-output,
+.metadata-footer pre {
+  margin: 0;
+  padding: 14px clamp(16px, 1.8vw, 22px);
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow-y: auto;
+  max-height: 480px;
+  min-height: 120px;
+  width: 100%;
+}
+#panel-utils .metadata-toolbar,
+#panel-utils .metadata-footer {
+  padding: 12px clamp(16px, 1.8vw, 22px);
+}
+@media (max-width: 900px) {
+  .utils-layout {
+    grid-template-columns: 1fr;
+  }
+  .utils-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 480px) {
+  .utils-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   Glass UI — frosted panels over a soft aurora background.
+   Only backdrop-filter and alpha colors change; layout is untouched.
+   ============================================================ */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(46% 38% at 14% 8%, #a3cb6024 0%, transparent 62%),
+    radial-gradient(42% 34% at 86% 12%, #8db6d020 0%, transparent 60%),
+    radial-gradient(50% 42% at 50% 100%, #a3cb6012 0%, transparent 65%);
+  pointer-events: none;
+}
+[data-theme="light"] body::before {
+  background:
+    radial-gradient(46% 38% at 14% 8%, #a3cb602e 0%, transparent 62%),
+    radial-gradient(42% 34% at 86% 12%, #8db6d026 0%, transparent 60%),
+    radial-gradient(50% 42% at 50% 100%, #a3cb6018 0%, transparent 65%);
+}
+
+.panel,
+.site-header,
+.toast,
+dialog {
+  background: #181b18cc;
+  backdrop-filter: blur(18px) saturate(1.35);
+  -webkit-backdrop-filter: blur(18px) saturate(1.35);
+  border-color: #ffffff14;
+}
+[data-theme="light"] .panel,
+[data-theme="light"] .site-header,
+[data-theme="light"] .toast,
+[data-theme="light"] dialog {
+  background: #ffffffb3;
+  border-color: #ffffff80;
+}
+/* Header needs to float above content while scrolling. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+input,
+select,
+textarea,
+.util-card,
+.history-item {
+  background: #121512a6;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+[data-theme="light"] input,
+[data-theme="light"] select,
+[data-theme="light"] textarea,
+[data-theme="light"] .util-card,
+[data-theme="light"] .history-item {
+  background: #ffffff8c;
+}
+.workspace-tabs > button[aria-selected="true"] {
+  background: #ffffff0f;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+[data-theme="light"] .workspace-tabs > button[aria-selected="true"] {
+  background: #ffffff8c;
+}
+@supports not (backdrop-filter: blur(1px)) {
+  .panel,
+  .site-header,
+  .toast,
+  dialog {
+    background: var(--panel);
+  }
+  input,
+  select,
+  textarea,
+  .util-card,
+  .history-item {
+    background: var(--input);
+  }
+}

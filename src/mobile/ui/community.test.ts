@@ -164,7 +164,7 @@ describe("launch community prompt", () => {
 
   it("only accepts known destination constants, not a runtime URL", () => {
     expect(Object.values(COMMUNITY_LINKS)).toEqual([
-      "https://t.me/+y8EekRvqpnQzNjZl",
+      "https://t.me/ZetianMethods",
       "https://t.me/+nzIAZDVK_61lZDQ9",
     ]);
   });

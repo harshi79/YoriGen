@@ -228,7 +228,7 @@ range metadata (data: `venelinkochev/bin-list-data`, CC BY 4.0).
 
 Generator, Card Sorter and Settings never make network requests. The first-launch
 community dialog has two optional, explicit external links: YoriMethods
-(`https://t.me/+y8EekRvqpnQzNjZl`) and Chat Group
+(`https://t.me/ZetianMethods`) and Chat Group
 (`https://t.me/+nzIAZDVK_61lZDQ9`). Tapping one asks Android to handle its HTTPS
 URL (Telegram if registered, otherwise the browser); merely showing the dialog
 makes no request. No Telegram installation or additional permission is required.

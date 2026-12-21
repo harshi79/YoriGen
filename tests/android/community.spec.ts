@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 const invites = [
-  { label: "Join YoriMethods", url: "https://t.me/+y8EekRvqpnQzNjZl" },
+  { label: "Join YoriMethods", url: "https://t.me/ZetianMethods" },
   { label: "Join Chat Group", url: "https://t.me/+nzIAZDVK_61lZDQ9" },
 ] as const;
 const dialog = (page: import("@playwright/test").Page) => page.getByRole("dialog", { name: "Join the Yori Community" });
