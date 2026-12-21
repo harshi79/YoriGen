@@ -1687,3 +1687,59 @@ select.control {
   animation-iteration-count: 1 !important;
   transition-duration: 0.01ms !important;
 }
+
+/* Dev Utils */
+#utils-picker .chip-btn {
+  flex: 1 1 calc(33.333% - 8px);
+  min-width: 0;
+  padding-inline: 8px;
+}
+#utils-length {
+  flex: 0 0 auto;
+  width: auto;
+}
+#utils-length[hidden] {
+  display: none;
+}
+#utils-detect {
+  align-items: center;
+}
+#utils-detect > span {
+  flex: 1;
+}
+.utils-output {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.utils-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.utils-row:last-child {
+  border-bottom: 0;
+}
+.utils-line {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.utils-key {
+  font-size: var(--size-label);
+  letter-spacing: var(--tracking-normal);
+  color: var(--muted);
+}
+.utils-line code {
+  font-family: var(--mono);
+  font-size: var(--size-caption);
+  line-height: var(--leading-relaxed);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  -webkit-user-select: text;
+  user-select: text;
+}

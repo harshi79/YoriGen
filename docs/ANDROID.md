@@ -7,7 +7,7 @@ interface. It is not the website in a frame: the mobile UI lives in
 `src/` (generator, BIN validation, Guison client, sorter, exports).
 
 Everything the app needs to start is bundled into the APK. No website is
-loaded at launch, and Generator, Card Sorter and Settings work with no
+loaded at launch, and Generator, Card Sorter, Dev Utils and Settings work with no
 connection at all.
 
 ## Contents
@@ -226,7 +226,7 @@ range metadata (data: `venelinkochev/bin-list-data`, CC BY 4.0).
   can take several seconds while the service wakes up.
 - Settings → **Check service status** calls `/readyz` only when tapped.
 
-Generator, Card Sorter and Settings never make network requests. The first-launch
+Generator, Card Sorter, Dev Utils and Settings never make network requests. The first-launch
 community dialog has two optional, explicit external links: YoriMethods
 (`https://t.me/ZetianMethods`) and Chat Group
 (`https://t.me/+nzIAZDVK_61lZDQ9`). Tapping one asks Android to handle its HTTPS
@@ -334,7 +334,7 @@ src/mobile/
   platform/                Platform contracts with Capacitor and browser implementations
   services/bin-service.ts  Guison adapter: offline check, retry, cancellation
   logic/sorter-session.ts  Card Sorter state over the shared transforms
-  tools/                   Generator, BIN Lookup, Card Sorter, Settings, Help
+  tools/                   Generator, BIN Lookup, Card Sorter, Dev Utils, Settings, Help
   ui/                      DOM helpers, components, sheets, toasts
   styles/mobile.css        Mobile design system
 android/                   Native Android project (Gradle)

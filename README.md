@@ -94,7 +94,7 @@ npm run lint        # ESLint check
 ORIGEN ships as an installable Android app built with
 [Capacitor](https://capacitorjs.com/). It has its own mobile-first interface
 (bottom navigation, Android Back handling, edge-to-edge layout) and bundles
-every asset into the APK, so Generator, Card Sorter and Settings work fully
+every asset into the APK, so Generator, Card Sorter, Dev Utils and Settings work fully
 offline. BIN Lookup is the only feature that uses the network, and it sends only
 a 6–8 digit prefix to the Guison API. The APK requests only network permissions.
 

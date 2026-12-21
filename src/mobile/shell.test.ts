@@ -37,8 +37,8 @@ describe("mobile shell", () => {
   it("renders a labelled bottom navigation for every registered tool", () => {
     bootShell();
     const items = [...document.querySelectorAll<HTMLButtonElement>(".bottom-nav .nav-item")];
-    expect(items.map((item) => item.dataset.tool)).toEqual(["generator", "lookup", "sorter", "settings"]);
-    expect(items.map((item) => item.querySelector(".nav-label")?.textContent)).toEqual(["Generator", "BIN Lookup", "Sorter", "Settings"]);
+    expect(items.map((item) => item.dataset.tool)).toEqual(["generator", "lookup", "sorter", "utils", "settings"]);
+    expect(items.map((item) => item.querySelector(".nav-label")?.textContent)).toEqual(["Generator", "BIN Lookup", "Sorter", "Utils", "Settings"]);
     expect(items.every((item) => item.querySelector("svg"))).toBe(true);
     expect(items[0].getAttribute("aria-current")).toBe("page");
     expect(items.filter((item) => item.hasAttribute("aria-current"))).toHaveLength(1);
@@ -301,7 +301,7 @@ describe("mobile shell environment", () => {
 
   it("scrolls the active tool to the top when its tab is tapped again", () => {
     const { shell } = bootShell();
-    for (const id of ["generator", "lookup", "sorter", "settings"]) {
+    for (const id of ["generator", "lookup", "sorter", "utils", "settings"]) {
       vi.spyOn(Date, "now").mockReturnValue(Date.now() + 10_000);
       shell.context.navigate(id);
       const scroller = document.querySelector<HTMLElement>(`[data-screen="${id}"] .screen-scroll`) as HTMLElement;

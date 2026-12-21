@@ -518,7 +518,7 @@ describe("Settings tool", () => {
     expect($("#app-title").textContent).toBe("Help");
     // Help never claims a bottom-navigation tab.
     expect(document.querySelector('.bottom-nav [data-tool="help"]')).toBeNull();
-    expect(document.querySelectorAll(".bottom-nav .nav-item")).toHaveLength(4);
+    expect(document.querySelectorAll(".bottom-nav .nav-item")).toHaveLength(5);
   });
 
   it("returns to Settings from Help by button and by Back", async () => {

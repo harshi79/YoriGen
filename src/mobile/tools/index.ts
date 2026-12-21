@@ -8,6 +8,7 @@ import { helpTool } from "./help";
 import { lookupTool } from "./lookup";
 import { settingsTool } from "./settings";
 import { sorterTool } from "./sorter";
+import { utilsTool } from "./utils";
 
 export const START_TOOL = generatorTool.id;
 
@@ -20,6 +21,7 @@ export function createDefaultRegistry(): ToolRegistry {
     .register(generatorTool)
     .register(lookupTool)
     .register(sorterTool)
+    .register(utilsTool)
     .register(settingsTool)
     .register(helpTool);
 }

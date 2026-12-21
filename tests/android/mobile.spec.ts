@@ -4,6 +4,7 @@ const TOOLS = [
   { id: "generator", title: "Generator" },
   { id: "lookup", title: "BIN Lookup" },
   { id: "sorter", title: "Card Sorter" },
+  { id: "utils", title: "Dev Utils" },
   { id: "settings", title: "Settings" },
 ] as const;
 
@@ -139,7 +140,7 @@ test.describe("ORIGEN Android shell", () => {
   test("bottom navigation switches tools with icons, labels and one current item", async ({ page }) => {
     await boot(page);
     const items = page.locator(".bottom-nav .nav-item");
-    await expect(items).toHaveCount(4);
+    await expect(items).toHaveCount(5);
     for (const tool of TOOLS) {
       await nav(page, tool.id).tap();
       await expect(page.locator("#app-title")).toHaveText(tool.title);
@@ -408,7 +409,7 @@ test.describe("swipe between destinations", () => {
       await nav(page, tool.id).tap();
       await expect(page.locator("#app-title")).toHaveText(tool.title);
     }
-    await expect(page.locator(".bottom-nav .nav-item")).toHaveCount(4);
+    await expect(page.locator(".bottom-nav .nav-item")).toHaveCount(5);
   });
 
   test("reduced motion removes the transition but keeps the navigation", async ({ page }) => {
@@ -506,7 +507,7 @@ test.describe("Help page", () => {
     await expect(page.locator("#app-title")).toHaveText("Help");
     await expect(page).toHaveURL(/#\/help$/);
     await expect(page.locator('.bottom-nav [data-tool="help"]')).toHaveCount(0);
-    await expect(page.locator(".bottom-nav .nav-item")).toHaveCount(4);
+    await expect(page.locator(".bottom-nav .nav-item")).toHaveCount(5);
   });
 
   test("returns to Settings by button and by Escape (the browser Back)", async ({ page }) => {

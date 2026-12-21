@@ -5,7 +5,7 @@
  * this repository. Nothing is fetched to render it, so the page is identical
  * offline and online.
  */
-import { ArrowLeft, CircleHelp, Fingerprint, ListFilter, LockKeyhole, Send, TriangleAlert, WifiOff, Zap } from "lucide";
+import { ArrowLeft, CircleHelp, Fingerprint, ListFilter, LockKeyhole, Send, TriangleAlert, WifiOff, Wrench, Zap } from "lucide";
 import type { ToolContext } from "../core/context";
 import type { ToolDefinition, ToolScreen } from "../core/registry";
 import { card } from "../ui/components";
@@ -44,7 +44,7 @@ function createHelpScreen(context: ToolContext): ToolScreen {
       h(
         "p",
         { class: "help-lede" },
-        "Three tools for payment test data: build synthetic card fixtures, look up the metadata behind a card prefix, and clean up a list of records you already have. Nothing here verifies a card, checks an account, or moves money.",
+        "Four tools for developers: build synthetic card fixtures, look up the metadata behind a card prefix, clean up a list of records you already have, and run everyday helpers like UUIDs, JSON and JWT decoding. Nothing here verifies a card, checks an account, or moves money.",
       ),
       h(
         "dl",
@@ -52,6 +52,7 @@ function createHelpScreen(context: ToolContext): ToolScreen {
         control("Generator", "Creates synthetic, Luhn-valid card numbers on this device."),
         control("BIN Lookup", "Fetches scheme, issuer and country for a 6–8 digit prefix. Needs internet."),
         control("Card Sorter", "Cleans, dedupes and sorts records you paste in. On this device."),
+        control("Dev Utils", "UUIDs, API keys, JSON, JWT, Base64, URL, SHA, time and case conversion. On this device."),
         control("Settings", "Theme, service status, session history, privacy and this page."),
       ),
       h(
@@ -90,7 +91,7 @@ function createHelpScreen(context: ToolContext): ToolScreen {
         "p",
         { class: "notice notice-warning" },
         icon(WifiOff),
-        h("span", {}, "This is the only tool that uses the internet. Generator, Card Sorter and Settings work with no connection."),
+        h("span", {}, "This is the only tool that uses the internet. Generator, Card Sorter, Dev Utils and Settings work with no connection."),
       ),
       steps(
         ["Enter a prefix", "6 to 8 digits. A full card number, expiry or CVV is rejected on the device before any request is made."],
@@ -125,6 +126,16 @@ function createHelpScreen(context: ToolContext): ToolScreen {
         { class: "hint" },
         "Accepted per line: number|MM|YYYY|CVV, number|MM/YY|CVV, number,MM,YYYY,CVV, number:MM:YYYY:CVV, tab or double-space variants, or a number on its own.",
       ),
+    ),
+
+    card(
+      { title: "Dev Utils", iconNode: Wrench },
+      steps(
+        ["Pick a utility", "UUID, API key, JSON, JWT, Base64, URL, SHA, Time or Case."],
+        ["Enter or paste", "If the text looks like a JWT, JSON, a timestamp, URL-encoded text or Base64, a Switch button takes you to the right utility."],
+        ["Run", "Each line of the result has its own copy button. Use as input sends a single result back for the next step."],
+      ),
+      h("p", { class: "hint" }, "JWT decoding never checks the signature, so never trust a token just because it decodes."),
     ),
 
     card(

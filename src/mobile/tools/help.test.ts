@@ -134,6 +134,6 @@ describe("Help page", () => {
   it("has no bottom-navigation tab of its own", async () => {
     await openHelp();
     expect(document.querySelector('.bottom-nav [data-tool="help"]')).toBeNull();
-    expect(document.querySelectorAll(".bottom-nav .nav-item")).toHaveLength(4);
+    expect(document.querySelectorAll(".bottom-nav .nav-item")).toHaveLength(5);
   });
 });
